@@ -28,5 +28,6 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
-writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('frostband-tour: game, screenshots and dossier written to', out);
+const dossier = buildDossier(out, caps);
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log(`frostband-tour: dossier ${dossier.length} bytes written to`, out);
