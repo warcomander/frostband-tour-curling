@@ -17,6 +17,7 @@ import { graniteClack, brushHiss, crowdSwell, skipCallBeep } from './audio-grani
 import { createArena, setCamera, setStones, setSweepers, animateSweepers,
   setTrail, setPredicted, setGhost, setShards, renderArena,
   resizeArena } from './arena3d.js';
+import { callByCall, replayCaption } from './commentary-box.js';
 import { buildRail, markCall, setWeight, setScoreboard, setHint,
   showTourPanel, showFinalPanel, hidePanels } from './hud.js';
 
@@ -43,10 +44,10 @@ function presetStones() {
     S('you', 8.3, 1.4),                    // our corner guard
     S('you', 10.42, 0.28),                 // shot stone, near button
     S('rival', 10.95, -0.58),
-    S('you', 11.55, 0.78),
-    S('rival', 9.72, -0.98),
-    S('you', 9.95, 1.08),
-    S('rival', 11.85, -1.15),
+    S('you', 12.05, 1.1),
+    S('rival', 9.3, -1.3),
+    S('you', 9.55, 1.42),
+    S('rival', 12.25, -1.4),
   ];
 }
 function curvePoints(pts, samples = 42) {
@@ -73,19 +74,20 @@ function curvePoints(pts, samples = 42) {
 
 function stageCover() {
   state.stones = presetStones();
-  const hero = Object.assign(makeStone('you', 1.7, 1.32), { hero: true });
+  const hero = Object.assign(makeStone('you', 2.9, 0.85), { hero: true });
   state.stones.push(hero);
   const band = curvePoints([
-    { x: -12.5, z: 2.0 }, { x: -8, z: 1.72 }, { x: 1.7, z: 1.32 },
-    { x: 1.5, z: 0.72 }, { x: 5.2, z: 0.95 }, { x: 7.6, z: 0.78 },
+    { x: -12.5, z: 2.0 }, { x: -8, z: 1.72 }, { x: 2.9, z: 0.85 },
+    { x: 3.4, z: 0.55 }, { x: 5.2, z: 0.95 }, { x: 7.6, z: 0.78 },
     { x: 9.4, z: 0.42 }, { x: SHEET.houseX, z: 0.05 }]);
-  setTrail(band.slice(0, 17), 0.95);
-  setPredicted(band.slice(16).filter((_, i) => i % 2 === 0));
+  setTrail(band, 0.95);
+  setPredicted([]);
   setSweepers(hero.x, hero.z, 'you', true);
   setScoreboard({ you: 4, rival: 3, end: 7, stone: 12, hammer: 'you',
     banner: 'SWEEP BENDS +27cm · CARRIES +1.2m' });
   setHint('Skip calls <em>DRAW</em> around the centre guard — ' +
-    `${liveCount(state.stones)} · ${curlRead(ice(), 1)}`);
+    `${liveCount(state.stones)} · ghost replay grades ±3cm · ` +
+    `${curlRead(ice(), 1)}`);
 }
 function stageTour() {
   stageCover();
@@ -125,7 +127,7 @@ function stageFinal() {
   setCamera('final');
   setScoreboard({ you: 7, rival: 5, end: 10, stone: 16, hammer: 'you',
     banner: 'LAST STONE ON THE BUTTON — CUP IS YOURS' });
-  setHint(`<em>${crowdMurmur(2, 10)}</em> — hammer stone bends home`);
+  setHint(`<em>${crowdMurmur(2, 10)}</em> — ${callByCall(10, 7, 5, 'you')} ${replayCaption(11)}`);
   showFinalPanel([
     { name: 'YOU', ends: [1, 0, 2, 0, 0, 1, 0, 1, 0, 2], total: 7 },
     { name: 'RIVAL', ends: [0, 1, 0, 2, 0, 0, 1, 0, 1, 0], total: 5 },

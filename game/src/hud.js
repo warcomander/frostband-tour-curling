@@ -3,6 +3,7 @@
 
 import { RINKS, DRILLS, skipByIndex } from './config-rinks.js';
 import { SHOT_CALLS } from './shot-calls.js';
+import { divisionForWins, promotionWatch, drillLadder } from './season-ladder.js';
 
 const $ = id => document.getElementById(id);
 
@@ -13,7 +14,7 @@ export function buildRail(onCall, onThrow) {
     const btn = document.createElement('button');
     btn.className = 'call' + (call.id === 'draw' ? ' on' : '');
     btn.dataset.call = call.id;
-    btn.innerHTML = `<b>${call.key} ${call.name}</b><span>${call.hint}</span>`;
+    btn.innerHTML = `<b><span class="callDot"></span>${call.key} ${call.name}</b><span>${call.hint}</span>`;
     btn.onclick = () => onCall(call.id);
     rail.appendChild(btn);
   });
@@ -65,7 +66,8 @@ export function showTourPanel(rinkIndex, wins, onPick) {
     </div>
     <div id="tourFoot">
       <span class="chip">NEXT SKIP <em>${skip.name}</em> “${skip.title}”</span>
-      <span class="chip">28 DRILLS <em>graded in cm</em></span>
+      <span class="chip">${divisionForWins(wins)} <em>${promotionWatch(wins, 1)}</em></span>
+      <span class="chip">28 DRILLS <em>${drillLadder(13)}</em></span>
       <span class="chip">10 ENDS × 16 STONES <em>hammer flips</em></span>
       <button id="tourGo" style="margin-left:auto;background:linear-gradient(180deg,#ffd76a,#f5b921);
         border:0;border-radius:9px;font-size:17px;font-weight:900;padding:10px 22px;cursor:pointer">

@@ -9,7 +9,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
 #gl{position:absolute;inset:0}
 #gl canvas{display:block}
 /* ---- top scoreboard strip: the whole HUD budget lives here ---- */
-#topbar{position:absolute;top:0;left:0;right:0;height:58px;display:flex;
+#topbar{position:absolute;top:0;left:0;right:0;height:60px;display:flex;
  align-items:stretch;background:linear-gradient(180deg,#071630f2,#0a2148e8);
  border-bottom:3px solid #f5b921;z-index:5}
 #logo{background:linear-gradient(135deg,#c8102e,#8f0a20);padding:6px 14px 4px;
@@ -23,21 +23,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
 #hammerTag{background:#f5b921;color:#231600;font-size:11px;font-weight:900;
  padding:3px 8px;border-radius:4px;letter-spacing:1px}
 #banner{flex:1;display:flex;align-items:center;justify-content:center;
- font-size:21px;font-weight:900;white-space:nowrap;letter-spacing:.6px;color:#ffe9a8;
+ font-size:23px;font-weight:900;white-space:nowrap;letter-spacing:.6px;color:#ffe9a8;
  text-align:center;text-shadow:0 2px 0 #0009;padding:0 8px}
 #endbox{text-align:right;white-space:nowrap;padding:5px 16px 0 8px;line-height:1.1}
 #endbox b{font-size:20px;white-space:nowrap;letter-spacing:1px}
 #endbox span{display:block;font-size:11px;color:#9fc3ee;letter-spacing:1.6px;font-weight:700}
 /* ---- bottom slim rail: shot calls + weight ---- */
-#rail{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:5;
+#rail{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:5;
  display:flex;align-items:center;gap:8px;padding:6px 12px;
  background:linear-gradient(0deg,#071630ee,#07163088)}
 .call{border:2px solid #3d639b;background:#10294fd9;border-radius:9px;
  padding:4px 12px 3px;cursor:pointer;text-align:left;color:#fff;line-height:1.05}
-.call b{font-size:15px;letter-spacing:.8px}
-.call span{display:block;font-size:10px;color:#a9c8ee}
+.call b{font-size:17.5px;letter-spacing:.8px}
+.call span{display:block;font-size:11px;color:#a9c8ee}
 .call.on{border-color:#f5b921;background:#4a3205e6}
 .call.on span{color:#ffd76a}
+.callDot{display:inline-block;width:13px;height:13px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0 20%,#e33 21% 48%,#fff 49% 68%,#1c5fb8 69%);
+ vertical-align:-2px;margin-right:6px;border:1px solid #fff}
 #weightBox{margin-left:auto;display:flex;align-items:center;gap:10px;
  background:#10294fd9;border:2px solid #3d639b;border-radius:9px;padding:5px 12px}
 #weightBox label{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#a9c8ee}
@@ -49,14 +52,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
 #throwBtn{background:linear-gradient(180deg,#ffd76a,#f5b921);color:#231600;
  border:0;border-radius:9px;font-size:17px;font-weight:900;padding:9px 20px;
  cursor:pointer;letter-spacing:.6px}
-#hint{position:absolute;left:14px;bottom:60px;z-index:4;font-size:14.5px;
- font-weight:700;background:#071630c9;padding:5px 12px;border-radius:7px;
+#hint{position:absolute;left:14px;bottom:72px;z-index:4;font-size:14.5px;
+ font-weight:800;background:#071630b8;padding:4px 12px;border-radius:7px;
  border-left:5px solid #f5b921}
 #hint em{color:#ffd76a;font-style:normal}
 /* ---- tour / debrief panels float over the live sheet ---- */
 .panel{position:absolute;z-index:6;background:#081a38e8;border:3px solid #f5b921;
  border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px #000a}
-#tourPanel{left:50%;top:70px;transform:translateX(-50%);width:812px}
+#tourPanel{left:50%;top:66px;transform:translateX(-50%);width:712px}
 #tourPanel h1{font-size:30px;letter-spacing:1.5px}
 #tourPanel h1 em{color:#ffd76a;font-style:normal}
 #tourPanel p{font-size:14px;color:#bcd6f7;margin:3px 0 10px}
@@ -73,7 +76,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
 .chip{background:#10294f;border:2px solid #3d639b;border-radius:9px;
  padding:6px 12px;font-size:13.5px;font-weight:700}
 .chip em{color:#ffd76a;font-style:normal}
-#finalPanel{right:22px;top:76px;width:492px}
+#finalPanel{right:16px;top:68px;width:438px}
 #finalPanel h1{font-size:29px;letter-spacing:1px}
 #finalPanel h1 em{color:#ffd76a;font-style:normal}
 #scoreTable{width:100%;border-collapse:collapse;margin:9px 0;font-size:15px}
@@ -81,7 +84,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
  border-bottom:1px solid #2c4d80}
 #scoreTable th{color:#9fc3ee;font-size:12px;letter-spacing:1px}
 #scoreTable td.teamName{text-align:left;font-weight:900}
-#scoreTable td.total{font-size:21px;font-weight:900;color:#ffd76a}
+#scoreTable td.total{font-size:23px;font-weight:900;color:#ffd76a}
 #finalPanel p{font-size:14.5px;color:#d7e8fc;line-height:1.45}
 #finalPanel p em{color:#ffd76a;font-style:normal;font-weight:800}
 .hidden{display:none!important}
@@ -97,11 +100,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a1e3c;
   <div id="endbox"><b id="endLabel">END 7 / 10</b><span id="stoneLabel">STONE 12 / 16</span></div>
 </header>
 <div id="skipBoard" style="position:absolute;left:14px;top:70px;z-index:4;
- background:#071630d9;border:2px solid #3d639b;border-radius:10px;padding:8px 12px;
- font-size:13px;line-height:1.35;max-width:248px">
- <b style="color:#ffd76a;letter-spacing:1.6px">SKIP'S BOARD</b><br>
- Draw around the centre guard.<br>Ice: worn, curling late +44cm.<br>
- <span style="color:#9fc3ee">FGZ live · steal watch · hammer gold</span></div>
+ background:#071630d9;border:2px solid #f5b921;border-radius:999px;padding:6px 14px;
+ font-size:13px;font-weight:800;white-space:nowrap">
+ <span style="color:#ffd76a">SKIP: DRAW</span> · ice worn +44cm late curl ·
+ <span style="color:#9fc3ee">FGZ live · steal watch</span></div>
 <div id="hint">Hold <em>S</em> / scrub mouse — sweepers bend the frost band around the guard</div>
 <nav id="rail"></nav>
 <section id="tourPanel" class="panel hidden"></section>
