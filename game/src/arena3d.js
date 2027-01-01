@@ -13,8 +13,8 @@ function iceTexture() {
   c.width = 1024; c.height = 192;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 192);
-  grad.addColorStop(0, '#7fb0dd'); grad.addColorStop(0.5, '#c4def5');
-  grad.addColorStop(1, '#6f9fd2');
+  grad.addColorStop(0, '#4f8fc9'); grad.addColorStop(0.5, '#b9d9f2');
+  grad.addColorStop(1, '#3f7fb8');
   g.fillStyle = grad; g.fillRect(0, 0, 1024, 192);
   for (let i = 0; i < 9000; i++) {           // pebble grain
     g.fillStyle = Math.random() > 0.5 ? '#ffffffdd' : '#7fa8cfcc';
@@ -49,7 +49,7 @@ function buildSheet(rinkHue) {
   const group = new THREE.Group();
   const ice = new THREE.Mesh(
     new THREE.PlaneGeometry(SHEET.length + 3, SHEET.width + 2.6),
-    new THREE.MeshStandardMaterial({ map: iceTexture(), color: 0xa8cbe8, roughness: 0.55,
+    new THREE.MeshStandardMaterial({ map: iceTexture(), color: 0x9fc6ea, roughness: 0.55,
       metalness: 0.05 }));
   ice.rotation.x = -Math.PI / 2; ice.receiveShadow = true;
   group.add(ice);
@@ -72,11 +72,11 @@ function buildSheet(rinkHue) {
   // Side boards in rink colours with a gold cap rail.
   [-1, 1].forEach(side => {
     const board = new THREE.Mesh(new THREE.BoxGeometry(SHEET.length + 3, 0.44, 0.22),
-      new THREE.MeshStandardMaterial({ color: 0x1d4e89, roughness: 0.5 }));
+      new THREE.MeshStandardMaterial({ color: 0x0d2f5e, roughness: 0.5 }));
     board.position.set(0, 0.22, side * (SHEET.width / 2 + 1.15));
     board.castShadow = true;
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(SHEET.length + 3, 0.045, 0.24),
-      new THREE.MeshStandardMaterial({ color: 0xd9e6f5, roughness: 0.35 }));
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(SHEET.length + 3, 0.09, 0.3),
+      new THREE.MeshStandardMaterial({ color: 0xf5b921, roughness: 0.35 }));
     cap.position.set(0, 0.46, side * (SHEET.width / 2 + 1.15));
     group.add(board, cap);
   });
@@ -85,14 +85,14 @@ function buildSheet(rinkHue) {
 
 function buildStands() {
   const group = new THREE.Group();
-  const palette = [0xc8554d, 0xe0a83c, 0x4d84c8, 0xe8e2d4, 0x7fb069, 0xd97b9f];
+  const palette = [0x5a6f8f, 0x8a6a4a, 0x3d5a80, 0x9aa5b5, 0x4a6a5a, 0x7a5a6a];
   for (let tier = 0; tier < 4; tier++) {
     const bench = new THREE.Mesh(new THREE.BoxGeometry(38, 0.5, 1.1),
       new THREE.MeshStandardMaterial({ color: 0x10294f - tier * 0x02060a }));
     bench.position.set(0, 0.55 + tier * 0.78, -5.7 - tier * 0.9);
     group.add(bench);
   }
-  const crowdGeo = new THREE.SphereGeometry(0.13, 8, 7);
+  const crowdGeo = new THREE.SphereGeometry(0.085, 8, 7);
   const crowd = new THREE.InstancedMesh(crowdGeo,
     new THREE.MeshStandardMaterial({ roughness: 0.8 }), 420);
   const dummy = new THREE.Object3D(), color = new THREE.Color();
@@ -151,7 +151,7 @@ export function makeStoneMesh(team) {
 
 function makeSweeper(team, phase) {
   const g = new THREE.Group();
-  const kit = TEAM_COLOR[team];
+  const kit = team === 'you' ? 0x14315e : 0x1c5fb8;
   const legGeo = new THREE.CylinderGeometry(0.085, 0.1, 0.78, 8);
   const legMat = new THREE.MeshStandardMaterial({ color: 0x1b2432 });
   [-0.16, 0.16].forEach((off, i) => {
@@ -187,11 +187,11 @@ function makeSweeper(team, phase) {
   brush.position.set(1.28, 0.08, 0); brush.castShadow = true;
   broom.add(shaft, brush);
   const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.245, 0.16, 12),
-    new THREE.MeshStandardMaterial({ color: 0xffffff }));
+    new THREE.MeshStandardMaterial({ color: 0xe0232e }));
   stripe.position.set(0.04, 1.22, 0); stripe.rotation.z = -0.16;
   g.add(torso, stripe, head, cap, broom);
   g.userData = { broom, phase, torso };
-  g.scale.setScalar(1.34);
+  g.scale.setScalar(1.18);
   return g;
 }
 
@@ -232,10 +232,10 @@ export function createArena(container, rinkHue = 0x1c5fb8) {
 export function setCamera(view) {
   if (!camera) return;
   const views = {
-    cover: [[5.7, 9.8, 9.4], [5.7, 0, -0.7]],
-    tour: [[5.7, 9.8, 9.4], [5.7, 0, -0.7]],
-    takeout: [[8.3, 10.5, 7.4], [8.3, 0, -0.45]],
-    final: [[7.3, 11, 7.6], [7.3, 0, -0.45]],
+    cover: [[1.2, 8.6, 10.8], [6.4, 0, -0.9]],
+    tour: [[1.2, 8.6, 10.8], [6.4, 0, -0.9]],
+    takeout: [[4.6, 9.2, 9.2], [8.8, 0, -0.6]],
+    final: [[2.8, 9.6, 10.2], [7.4, 0, -0.7]],
   };
   const [pos, look] = views[view] || views.cover;
   camera.position.set(...pos);
@@ -248,7 +248,7 @@ export function setStones(stones) {
     const mesh = makeStoneMesh(s.team);
     mesh.position.set(s.x, 0, s.z);
     mesh.rotation.y = (s.x * 1.3 + s.z * 2.1) % Math.PI;
-    mesh.scale.setScalar(s.hero ? 1.72 : 1.14);
+    mesh.scale.setScalar(s.hero ? 1.95 : 1.32);
     stoneGroup.add(mesh);
   });
 }
@@ -280,7 +280,7 @@ export function animateSweepers(dt) {
 export function setTrail(points, heat = 0.85) {
   if (trailMesh) { scene.remove(trailMesh); trailMesh.geometry.dispose(); }
   if (!points || points.length < 2) { trailMesh = null; return; }
-  const width = 0.045 + heat * 0.04;
+  const width = 0.09 + heat * 0.07;
   const verts = [], idx = [];
   points.forEach((p, i) => {
     const q = points[Math.min(i + 1, points.length - 1)];
@@ -314,7 +314,7 @@ function dotLine(group, points, color, radius, y = 0.045) {
     group.add(dot);
   });
 }
-export function setPredicted(points) { dotLine(predictedGroup, points.filter((_, i) => i % 3 === 0), 0xe0232e, 0.075); }
+export function setPredicted(points) { dotLine(predictedGroup, points.filter((_, i) => i % 2 === 0), 0xffb81e, 0.11); }
 export function setGhost(points) { dotLine(ghostGroup, points, 0x37e0d4, 0.07, 0.05); }
 
 export function setShards(x, z, count = 26) {

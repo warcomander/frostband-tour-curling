@@ -14,7 +14,7 @@ export function buildRail(onCall, onThrow) {
     const btn = document.createElement('button');
     btn.className = 'call' + (call.id === 'draw' ? ' on' : '');
     btn.dataset.call = call.id;
-    btn.innerHTML = `<b>${call.key} ${call.name}</b>`; btn.title = call.hint;
+    btn.innerHTML = `<b><span class="callDot"></span>${call.key} ${call.name}</b><span>${call.hint}</span>`; btn.title = call.hint;
     btn.onclick = () => onCall(call.id);
     rail.appendChild(btn);
   });
