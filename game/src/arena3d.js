@@ -13,8 +13,8 @@ function iceTexture() {
   c.width = 1024; c.height = 192;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 192);
-  grad.addColorStop(0, '#9fc6e8'); grad.addColorStop(0.5, '#d9ecfa');
-  grad.addColorStop(1, '#8fbadd');
+  grad.addColorStop(0, '#7fb0dd'); grad.addColorStop(0.5, '#c4def5');
+  grad.addColorStop(1, '#6f9fd2');
   g.fillStyle = grad; g.fillRect(0, 0, 1024, 192);
   for (let i = 0; i < 9000; i++) {           // pebble grain
     g.fillStyle = Math.random() > 0.5 ? '#ffffffdd' : '#7fa8cfcc';
@@ -49,7 +49,7 @@ function buildSheet(rinkHue) {
   const group = new THREE.Group();
   const ice = new THREE.Mesh(
     new THREE.PlaneGeometry(SHEET.length + 3, SHEET.width + 2.6),
-    new THREE.MeshStandardMaterial({ map: iceTexture(), roughness: 0.32,
+    new THREE.MeshStandardMaterial({ map: iceTexture(), color: 0xa8cbe8, roughness: 0.55,
       metalness: 0.05 }));
   ice.rotation.x = -Math.PI / 2; ice.receiveShadow = true;
   group.add(ice);
@@ -76,7 +76,7 @@ function buildSheet(rinkHue) {
     board.position.set(0, 0.22, side * (SHEET.width / 2 + 1.15));
     board.castShadow = true;
     const cap = new THREE.Mesh(new THREE.BoxGeometry(SHEET.length + 3, 0.045, 0.24),
-      new THREE.MeshStandardMaterial({ color: 0xf5b921, roughness: 0.35 }));
+      new THREE.MeshStandardMaterial({ color: 0xd9e6f5, roughness: 0.35 }));
     cap.position.set(0, 0.46, side * (SHEET.width / 2 + 1.15));
     group.add(board, cap);
   });
@@ -85,15 +85,14 @@ function buildSheet(rinkHue) {
 
 function buildStands() {
   const group = new THREE.Group();
-  const palette = [0xd94f4f, 0xf5b921, 0x3f8fe0, 0x37c978, 0xf2f2f2,
-    0xe07ab8, 0xff8a3d, 0x37e0d4];
+  const palette = [0xc8554d, 0xe0a83c, 0x4d84c8, 0xe8e2d4, 0x7fb069, 0xd97b9f];
   for (let tier = 0; tier < 4; tier++) {
     const bench = new THREE.Mesh(new THREE.BoxGeometry(38, 0.5, 1.1),
-      new THREE.MeshStandardMaterial({ color: 0x14315e - tier * 0x02060a }));
-    bench.position.set(0, 0.55 + tier * 0.78, -5.4 - tier * 0.9);
+      new THREE.MeshStandardMaterial({ color: 0x10294f - tier * 0x02060a }));
+    bench.position.set(0, 0.55 + tier * 0.78, -5.7 - tier * 0.9);
     group.add(bench);
   }
-  const crowdGeo = new THREE.SphereGeometry(0.17, 9, 8);
+  const crowdGeo = new THREE.SphereGeometry(0.13, 8, 7);
   const crowd = new THREE.InstancedMesh(crowdGeo,
     new THREE.MeshStandardMaterial({ roughness: 0.8 }), 420);
   const dummy = new THREE.Object3D(), color = new THREE.Color();
@@ -102,7 +101,7 @@ function buildStands() {
     for (let i = 0; i < 105 && idx < 420; i++) {
       dummy.position.set(-18 + i * 0.345 + (tier % 2) * 0.17,
         1.05 + tier * 0.78 + Math.sin(i * 1.7 + tier) * 0.05,
-        -5.4 - tier * 0.9);
+        -5.7 - tier * 0.9);
       dummy.scale.set(1, 1.45, 1);
       dummy.updateMatrix();
       crowd.setMatrixAt(idx, dummy.matrix);
@@ -121,7 +120,7 @@ function buildStands() {
     g.textAlign = 'center'; g.fillText(word, 128, 44);
     const banner = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
-    banner.position.set(-12 + i * 8, 3.6, -9.4); banner.rotation.x = -0.18;
+    banner.position.set(-9 + i * 6.2, 2.75, -8.1); banner.rotation.x = -0.18;
     group.add(banner);
   });
   return group;
@@ -157,19 +156,19 @@ function makeSweeper(team, phase) {
   const legMat = new THREE.MeshStandardMaterial({ color: 0x1b2432 });
   [-0.16, 0.16].forEach((off, i) => {
     const leg = new THREE.Mesh(legGeo, legMat);
-    leg.position.set(i ? 0.22 : -0.2, 0.39, off);
-    leg.rotation.z = i ? -0.5 : 0.42; leg.castShadow = true;
+    leg.position.set(i ? 0.14 : -0.12, 0.39, off);
+    leg.rotation.z = i ? -0.28 : 0.22; leg.castShadow = true;
     g.add(leg);
   });
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.26, 0.72, 12),
     new THREE.MeshStandardMaterial({ color: kit, roughness: 0.6 }));
-  torso.position.set(0.08, 1.08, 0); torso.rotation.z = -0.38;
+  torso.position.set(0.04, 1.08, 0); torso.rotation.z = -0.16;
   torso.castShadow = true;
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12),
     new THREE.MeshStandardMaterial({ color: 0xe8b48c, roughness: 0.65 }));
-  head.position.set(0.34, 1.56, 0);
+  head.position.set(0.16, 1.58, 0);
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 8, 0, Math.PI * 2, 0, 1.25),
-    new THREE.MeshStandardMaterial({ color: 0xf5b921 }));
+    new THREE.MeshStandardMaterial({ color: kit }));
   cap.position.copy(head.position); cap.position.y += 0.03;
   const armGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.72, 8);
   const armMat = new THREE.MeshStandardMaterial({ color: kit });
@@ -189,10 +188,10 @@ function makeSweeper(team, phase) {
   broom.add(shaft, brush);
   const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.245, 0.16, 12),
     new THREE.MeshStandardMaterial({ color: 0xffffff }));
-  stripe.position.set(0.08, 1.22, 0); stripe.rotation.z = -0.38;
+  stripe.position.set(0.04, 1.22, 0); stripe.rotation.z = -0.16;
   g.add(torso, stripe, head, cap, broom);
   g.userData = { broom, phase, torso };
-  g.scale.setScalar(1.68);
+  g.scale.setScalar(1.34);
   return g;
 }
 
@@ -204,20 +203,20 @@ export function createArena(container, rinkHue = 0x1c5fb8) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0d2a55);
+  scene.background = new THREE.Color(0x081a38);
   scene.fog = new THREE.Fog(0x0a2148, 34, 62);
   camera = new THREE.PerspectiveCamera(40,
     container.clientWidth / container.clientHeight, 0.1, 120);
   setCamera('cover');
-  scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x1c3a66, 1.2));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.95);
+  scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x1c3a66, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.65);
   sun.position.set(-6, 18, 9); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 1024);
   sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
   sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
   scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 40),
-    new THREE.MeshBasicMaterial({ color: 0x143a6e }));
+    new THREE.MeshBasicMaterial({ color: 0x0a2148 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.05;
   scene.add(floor);
   scene.add(buildSheet(rinkHue));
@@ -233,10 +232,10 @@ export function createArena(container, rinkHue = 0x1c5fb8) {
 export function setCamera(view) {
   if (!camera) return;
   const views = {
-    cover: [[3.3, 9.6, 8.2], [6.6, 0, -0.45]],
-    tour: [[3.2, 10.4, 8.8], [6.2, 0, -0.5]],
-    takeout: [[6.0, 8.6, 7.2], [8.6, 0, -0.4]],
-    final: [[6.8, 8.4, 7.0], [9.3, 0, -0.3]],
+    cover: [[5.7, 9.8, 9.4], [5.7, 0, -0.7]],
+    tour: [[5.7, 9.8, 9.4], [5.7, 0, -0.7]],
+    takeout: [[8.3, 10.5, 7.4], [8.3, 0, -0.45]],
+    final: [[7.3, 11, 7.6], [7.3, 0, -0.45]],
   };
   const [pos, look] = views[view] || views.cover;
   camera.position.set(...pos);
@@ -249,7 +248,7 @@ export function setStones(stones) {
     const mesh = makeStoneMesh(s.team);
     mesh.position.set(s.x, 0, s.z);
     mesh.rotation.y = (s.x * 1.3 + s.z * 2.1) % Math.PI;
-    mesh.scale.setScalar(s.hero ? 1.85 : 1.18);
+    mesh.scale.setScalar(s.hero ? 1.72 : 1.14);
     stoneGroup.add(mesh);
   });
 }
@@ -257,10 +256,10 @@ export function setStones(stones) {
 export function setSweepers(x, z, team = 'you', active = true) {
   sweeperGroup.clear();
   if (!active) return;
-  [-1.45, 1.45].forEach((off, i) => {
+  [-1.18, 1.18].forEach((off, i) => {
     const sw = makeSweeper(team, i * Math.PI);
-    sw.position.set(x - 1.95, 0, z + off);
-    sw.rotation.y = off > 0 ? 0.32 : -0.32;
+    sw.position.set(x - 1.55, 0, z + off);
+    sw.rotation.y = off > 0 ? 0.14 : -0.14;
     sweeperGroup.add(sw);
   });
 }
@@ -271,7 +270,7 @@ export function animateSweepers(dt) {
     const p = clockPhase + sw.userData.phase;
     sw.userData.broom.position.x = Math.sin(p) * 0.16;
     sw.userData.broom.position.z = Math.cos(p) * 0.13;
-    sw.userData.torso.rotation.z = -0.38 + Math.sin(p) * 0.07;
+    sw.userData.torso.rotation.z = -0.16 + Math.sin(p) * 0.05;
     sw.position.y = Math.abs(Math.sin(p)) * 0.045;
   });
 }
@@ -281,7 +280,7 @@ export function animateSweepers(dt) {
 export function setTrail(points, heat = 0.85) {
   if (trailMesh) { scene.remove(trailMesh); trailMesh.geometry.dispose(); }
   if (!points || points.length < 2) { trailMesh = null; return; }
-  const width = 0.23 + heat * 0.17;
+  const width = 0.045 + heat * 0.04;
   const verts = [], idx = [];
   points.forEach((p, i) => {
     const q = points[Math.min(i + 1, points.length - 1)];
@@ -315,8 +314,8 @@ function dotLine(group, points, color, radius, y = 0.045) {
     group.add(dot);
   });
 }
-export function setPredicted(points) { dotLine(predictedGroup, points, 0xe0232e, 0.17); }
-export function setGhost(points) { dotLine(ghostGroup, points, 0x37e0d4, 0.16, 0.05); }
+export function setPredicted(points) { dotLine(predictedGroup, points.filter((_, i) => i % 3 === 0), 0xe0232e, 0.075); }
+export function setGhost(points) { dotLine(ghostGroup, points, 0x37e0d4, 0.07, 0.05); }
 
 export function setShards(x, z, count = 26) {
   shardGroup.clear();

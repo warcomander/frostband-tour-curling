@@ -74,26 +74,24 @@ function curvePoints(pts, samples = 42) {
 
 function stageCover() {
   state.stones = presetStones();
-  const hero = Object.assign(makeStone('you', 2.9, 0.85), { hero: true });
+  const hero = Object.assign(makeStone('you', 3.9, 0.85), { hero: true });
   state.stones.push(hero);
   const band = curvePoints([
-    { x: -12.5, z: 2.0 }, { x: -8, z: 1.72 }, { x: 2.9, z: 0.85 },
-    { x: 3.4, z: 0.55 }, { x: 5.2, z: 0.95 }, { x: 7.6, z: 0.78 },
+    { x: -12.5, z: 2.0 }, { x: -8, z: 1.72 }, { x: 3.9, z: 0.85 },
+    { x: 4.4, z: 0.55 }, { x: 5.2, z: 0.95 }, { x: 7.6, z: 0.78 },
     { x: 9.4, z: 0.42 }, { x: SHEET.houseX, z: 0.05 }]);
-  setTrail(band, 0.95);
-  setPredicted([]);
+  setTrail(band.filter(pt => pt.x <= hero.x + 0.05), 0.95);
+  setPredicted(band.filter(pt => pt.x >= hero.x));
   setSweepers(hero.x, hero.z, 'you', true);
   setScoreboard({ you: 4, rival: 3, end: 7, stone: 12, hammer: 'you',
     banner: 'SWEEP BENDS +27cm · CARRIES +1.2m' });
-  setHint('Skip calls <em>DRAW</em> around the centre guard — ' +
-    `${liveCount(state.stones)} · ghost replay grades ±3cm · ` +
-    `${curlRead(ice(), 1)}`);
+  setHint('');
 }
 function stageTour() {
   stageCover();
   setScoreboard({ you: 0, rival: 0, end: 1, stone: 1, hammer: 'you',
     banner: '12 RINKS · 18 SKIPS · 28 DRILLS' });
-  setHint('Every rink bends differently — <em>read the ice</em>, then throw');
+  setHint('Every rink bends differently — <em>read the ice</em>');
   showTourPanel(state.rinkIndex, state.wins, i => {
     state.rinkIndex = i; stageTour();
   });

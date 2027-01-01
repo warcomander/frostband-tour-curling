@@ -14,7 +14,7 @@ export function buildRail(onCall, onThrow) {
     const btn = document.createElement('button');
     btn.className = 'call' + (call.id === 'draw' ? ' on' : '');
     btn.dataset.call = call.id;
-    btn.innerHTML = `<b><span class="callDot"></span>${call.key} ${call.name}</b><span>${call.hint}</span>`;
+    btn.innerHTML = `<b>${call.key} ${call.name}</b>`; btn.title = call.hint;
     btn.onclick = () => onCall(call.id);
     rail.appendChild(btn);
   });
@@ -47,7 +47,7 @@ export function setScoreboard({ you, rival, end, stone, hammer, banner }) {
   $('hammerTag').style.visibility = hammer === 'you' ? 'visible' : 'hidden';
   if (banner) $('banner').textContent = banner;
 }
-export function setHint(html) { $('hint').innerHTML = html; }
+export function setHint(html) { const h = $('hint'); h.innerHTML = html; h.style.display = html ? '' : 'none'; }
 
 export function showTourPanel(rinkIndex, wins, onPick) {
   const panel = $('tourPanel');
